@@ -1,22 +1,59 @@
--- Admin contoh (password: admin123, hanya untuk development lokal)
-INSERT INTO users (username, email, password) VALUES
-('admin', 'admin@promptpedia.test', '$2y$10$placeholder_akan_diganti_di_tahap_admin');
+CREATE DATABASE IF NOT EXISTS db_promptpedia
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
 
-INSERT INTO categories (name, slug) VALUES
-('Pemrograman', 'pemrograman'),
-('Penulisan', 'penulisan'),
-('Produktivitas', 'produktivitas');
+USE db_promptpedia;
 
-INSERT INTO posts (category_id, author_id, title, slug, excerpt, content, status) VALUES
-(1, 1, 'Cara Meminta ChatGPT Menjelaskan Kode', 'cara-meminta-chatgpt-menjelaskan-kode',
- 'Template prompt agar AI menjelaskan kode dengan jelas.',
- '<p>Isi artikel contoh pertama.</p>', 'published'),
-(2, 1, 'Prompt untuk Menulis Email Profesional', 'prompt-menulis-email-profesional',
- 'Kumpulan prompt untuk email kerja yang sopan.',
- '<p>Isi artikel contoh kedua.</p>', 'published'),
-(3, 1, '5 Prompt Produktivitas untuk Pelajar', 'lima-prompt-produktivitas-pelajar',
- 'Atur jadwal belajar dengan bantuan AI.',
- '<p>Isi artikel contoh ketiga.</p>', 'published'),
-(1, 1, 'Debugging Error PHP dengan Bantuan AI', 'debugging-error-php-dengan-ai',
- 'Langkah meminta AI membantu menemukan bug.',
- '<p>Isi artikel contoh keempat.</p>', 'published');
+-- Tabel pengelola (admin)
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(50) NOT NULL UNIQUE,
+  email VARCHAR(100) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+-- Tabel kategori
+CREATE TABLE categories (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  slug VARCHAR(120) NOT NULL UNIQUE
+) ENGINE=InnoDB;
+
+-- Tabel artikel
+CREATE TABLE posts (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  category_id INT NULL,
+  author_id INT NOT NULL,
+  title VARCHAR(200) NOT NULL,
+  slug VARCHAR(220) NOT NULL UNIQUE,
+  excerpt VARCHAR(300) NULL,
+  content LONGTEXT NOT NULL,
+  thumbnail VARCHAR(255) NULL,
+  status ENUM('draft','publdbdbdbished') NOT NULL DEFAULT 'draft',
+  views INT NOT NULL DEFAULT 0,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE SET NULL,
+  FOREIGN KEY (author_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- Tabel komentar
+CREATE TABLE comments (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  post_id INT NOT NULL,
+  name VARCHAR(100) NOT NULL,
+  comment TEXT NOT NULL,
+  status ENUM('pending','approved') NOT NULL DEFAULT 'pending',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (post_id) REFERENCES posts(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+
+-- Tabel halaman statis (Privacy, About, dll.)
+CREATE TABLE pages (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  title VARCHAR(150) NOT NULL,
+  slug VARCHAR(160) NOT NULL UNIQUE,
+  content LONGTEXT NOT NULL,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
