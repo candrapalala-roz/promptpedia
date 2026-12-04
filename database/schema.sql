@@ -30,7 +30,7 @@ CREATE TABLE posts (
   excerpt VARCHAR(300) NULL,
   content LONGTEXT NOT NULL,
   thumbnail VARCHAR(255) NULL,
-  status ENUM('draft','publdbdbdbished') NOT NULL DEFAULT 'draft',
+  status ENUM('draft','published') NOT NULL DEFAULT 'draft',
   views INT NOT NULL DEFAULT 0,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
