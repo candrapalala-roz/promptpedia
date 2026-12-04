@@ -34,18 +34,7 @@ $artikel = $stmt->fetchAll();
 
 <div class="row g-4">
 <?php foreach ($artikel as $a): ?>
-    <div class="col-md-6 col-lg-4">
-        <div class="card h-100 shadow-sm">
-            <div class="card-body">
-                <span class="badge bg-primary mb-2"><?= e($a['kategori'] ?? 'Umum') ?></span>
-                <h2 class="h5 card-title"><?= e($a['title']) ?></h2>
-                <p class="card-text text-muted"><?= e($a['excerpt']) ?></p>
-            </div>
-            <div class="card-footer bg-white border-0">
-                <small class="text-muted"><?= tanggalIndo($a['created_at']) ?></small>
-            </div>
-        </div>
-    </div>
+    <?php include __DIR__ . '/includes/partials/kartu_artikel.php'; ?>
 <?php endforeach; ?>
 </div>
 
