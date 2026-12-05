@@ -13,6 +13,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!csrfValid($_POST['csrf'] ?? null)) {
         http_response_code(403);
         $galat['umum'] = 'Sesi formulir tidak valid. Muat ulang halaman lalu coba lagi.';
+    } elseif (!empty($_POST['website'])) {
+        // Kolom jebakan terisi: pasti robot. Pura-pura sukses, jangan simpan.
+        $_SESSION['kontak_terkirim'] = true;
+        header('Location: ' . BASE_URL . '/kontak.php');
+        exit;
     } else {
         $nilai['name']    = trim($_POST['name'] ?? '');
         $nilai['email']   = trim($_POST['email'] ?? '');
@@ -44,6 +49,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $panjangPesan = mb_strlen($nilai['message']);
         if ($panjangPesan < 10 || $panjangPesan > 2000) {
             $galat['message'] = 'Pesan harus 10 sampai 2000 karakter.';
+        }
+
+        if (!$galat) {
+            $cek = $pdo->prepare(
+                "SELECT COUNT(*) FROM messages
+                 WHERE ip_address = :ip AND created_at > (NOW() - INTERVAL 1 HOUR)"
+            );
+            $cek->execute([':ip' => $_SERVER['REMOTE_ADDR'] ?? '']);
+            if ((int) $cek->fetchColumn() >= 3) {
+                $galat['umum'] = 'Terlalu banyak pesan dari alamat ini. Silakan coba lagi dalam satu jam.';
+            }
         }
 
         if (!$galat) {
@@ -90,6 +106,11 @@ require __DIR__ . '/includes/header.php';
 
     <form method="post" action="<?= BASE_URL ?>/kontak.php" class="form-kontak" novalidate>
         <input type="hidden" name="csrf" value="<?= e(csrfToken()) ?>">
+
+        <div style="position:absolute; left:-9999px;" aria-hidden="true">
+            <label for="website">Jangan diisi</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
 
         <div class="row g-3">
             <div class="col-md-6">

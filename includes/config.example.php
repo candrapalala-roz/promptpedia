@@ -22,3 +22,6 @@ try {
     error_log($e->getMessage());
     die('Terjadi kesalahan koneksi database.');
 }
+
+define('ADMIN_EMAIL', 'admin@example.com');
+define('MAIL_FROM', 'noreply@example.com');
