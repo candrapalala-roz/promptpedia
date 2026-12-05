@@ -52,3 +52,64 @@ window.addEventListener('pageshow', function (e) {
 window.addEventListener('storage', function (e) {
     if (e.key === 'tema') terapkanTemaTersimpan();
 });
+
+
+// ===== Tombol Salin Prompt =====
+document.addEventListener('DOMContentLoaded', function () {
+    var daftarBlok = document.querySelectorAll('pre.prompt-block');
+
+    // Cadangan untuk browser yang tidak punya navigator.clipboard
+    function salinCadangan(teks) {
+        var area = document.createElement('textarea');
+        area.value = teks;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        var berhasil = false;
+        try { berhasil = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(area);
+        return berhasil;
+    }
+
+    daftarBlok.forEach(function (blok) {
+        // Ambil teks SEBELUM tombol ditambahkan
+        var teks = blok.textContent.trim();
+
+        var tombol = document.createElement('button');
+        tombol.type = 'button';
+        tombol.className = 'tombol-salin';
+        tombol.textContent = 'Salin Prompt';
+        tombol.setAttribute('aria-label', 'Salin teks prompt ke clipboard');
+
+        var timer = null;
+
+        function tampilkan(teksBaru, kelas) {
+            tombol.textContent = teksBaru;
+            tombol.classList.remove('berhasil', 'gagal');
+            if (kelas) tombol.classList.add(kelas);
+            clearTimeout(timer);
+            timer = setTimeout(function () {
+                tombol.textContent = 'Salin Prompt';
+                tombol.classList.remove('berhasil', 'gagal');
+            }, 2000);
+        }
+
+        tombol.addEventListener('click', function () {
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(teks).then(function () {
+                    tampilkan('Tersalin!', 'berhasil');
+                }, function () {
+                    tampilkan(salinCadangan(teks) ? 'Tersalin!' : 'Gagal menyalin',
+                              salinCadangan(teks) ? 'berhasil' : 'gagal');
+                });
+            } else {
+                var ok = salinCadangan(teks);
+                tampilkan(ok ? 'Tersalin!' : 'Gagal menyalin', ok ? 'berhasil' : 'gagal');
+            }
+        });
+
+        blok.appendChild(tombol);
+    });
+});
