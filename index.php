@@ -26,7 +26,19 @@ $stmt->execute();
 $artikel = $stmt->fetchAll();
 ?>
 
-<h1 class="h3 mb-4">Artikel Terbaru</h1>
+<section class="hero">
+    <div class="hero-isi">
+        <span class="hero-label">Tutorial AI &amp; Prompt Siap Pakai</span>
+        <h1 class="hero-judul">Kuasai AI dengan <span class="hero-sorot">prompt yang tepat</span></h1>
+        <p class="hero-teks">Panduan praktis dan kumpulan prompt yang bisa disalin dengan satu klik.</p>
+        <form class="hero-cari" action="<?= BASE_URL ?>/cari.php" method="get">
+            <input type="search" name="q" placeholder="Cari tutorial atau prompt..." required>
+            <button type="submit">Cari</button>
+        </form>
+    </div>
+</section>
+
+<h2 class="h3 mb-4">Artikel Terbaru</h2>
 
 <?php if (!$artikel): ?>
     <div class="alert alert-info">Belum ada artikel.</div>

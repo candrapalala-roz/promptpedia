@@ -76,3 +76,114 @@ footer {
     border-color: var(--warna-utama);
     color: #fff;
 }
+
+/* ===== Hero ===== */
+.hero {
+    position: relative;
+    overflow: hidden;
+    margin: -1.5rem calc(50% - 50vw) 2.5rem;
+    padding: 5rem 1rem 5.5rem;
+    background: linear-gradient(135deg, #0f172a 0%, #312e81 60%, #4f46e5 100%);
+    color: #fff;
+    text-align: center;
+}
+
+/* Dua lingkaran cahaya di latar */
+.hero::before,
+.hero::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.hero::before {
+    width: 320px;
+    height: 320px;
+    background: var(--warna-aksen);
+    top: -120px;
+    left: -80px;
+}
+
+.hero::after {
+    width: 380px;
+    height: 380px;
+    background: var(--warna-utama);
+    bottom: -160px;
+    right: -100px;
+}
+
+.hero-isi {
+    position: relative;
+    z-index: 1;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.hero-label {
+    display: inline-block;
+    padding: 0.35rem 1rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 1.2rem;
+}
+
+.hero-judul {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+}
+
+.hero-sorot {
+    background: linear-gradient(90deg, #67e8f9, #a5b4fc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-teks {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+/* Kolom cari berbentuk kapsul */
+.hero-cari {
+    display: flex;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 0.35rem;
+    background: #fff;
+    border-radius: 999px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+.hero-cari input {
+    flex: 1;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    padding: 0.6rem 1.2rem;
+    font-size: 1rem;
+    color: var(--teks);
+}
+
+.hero-cari button {
+    border: 0;
+    border-radius: 999px;
+    padding: 0.6rem 1.6rem;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, var(--warna-utama), var(--warna-aksen));
+    transition: transform 0.15s ease;
+}
+
+.hero-cari button:hover {
+    transform: scale(1.05);
+}
