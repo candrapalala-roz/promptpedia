@@ -29,3 +29,37 @@ function tanggalIndo(string $tanggal): string
     $t = strtotime($tanggal);
     return date('j', $t) . ' ' . $bulan[(int) date('n', $t)] . ' ' . date('Y', $t);
 }
+
+
+// ===== Sesi aman dan token CSRF =====
+if (session_status() === PHP_SESSION_NONE) {
+    session_set_cookie_params([
+        'lifetime' => 0,
+        'path'     => '/',
+        'httponly' => true,   // tidak bisa dibaca JavaScript
+        'samesite' => 'Lax',  // tidak ikut terkirim dari situs lain
+        'secure'   => !empty($_SERVER['HTTPS']), // wajib HTTPS saat di hosting
+    ]);
+    session_start();
+}
+
+/**
+ * Mengambil token CSRF sesi ini (dibuat otomatis jika belum ada).
+ */
+function csrfToken(): string
+{
+    if (empty($_SESSION['csrf'])) {
+        $_SESSION['csrf'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['csrf'];
+}
+
+/**
+ * Memeriksa token dari formulir dengan token di sesi.
+ */
+function csrfValid(?string $token): bool
+{
+    return is_string($token)
+        && !empty($_SESSION['csrf'])
+        && hash_equals($_SESSION['csrf'], $token);
+}
