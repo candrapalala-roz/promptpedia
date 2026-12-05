@@ -187,3 +187,24 @@ footer {
 .hero-cari button:hover {
     transform: scale(1.05);
 }
+
+/* ===== Animasi muncul saat scroll ===== */
+.muncul {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.muncul.tampil {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Hormati pengguna yang mematikan animasi di perangkatnya */
+@media (prefers-reduced-motion: reduce) {
+    .muncul {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

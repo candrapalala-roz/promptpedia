@@ -3,7 +3,7 @@
 // Membutuhkan variabel $a berisi: title, slug, excerpt, created_at
 // Opsional: $a['kategori'] (nama kategori)
 ?>
-<div class="col-md-6 col-lg-4">
+<div class="col-md-6 col-lg-4 muncul">
     <div class="card h-100 shadow-sm">
         <div class="card-body">
             <?php if (!empty($a['kategori'])): ?>
