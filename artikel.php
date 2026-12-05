@@ -33,10 +33,25 @@ require __DIR__ . '/includes/header.php';
 ?>
 
 <article class="mx-auto" style="max-width: 800px;">
-    <span class="badge bg-primary"><?= e($post['kategori'] ?? 'Umum') ?></span>
+    <nav aria-label="breadcrumb" class="breadcrumb-situs">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="<?= BASE_URL ?>/">Beranda</a></li>
+            <?php if (!empty($post['kategori_slug'])): ?>
+                <li class="breadcrumb-item">
+                    <a href="<?= BASE_URL ?>/kategori.php?slug=<?= urlencode($post['kategori_slug']) ?>">
+                        <?= e($post['kategori']) ?>
+                    </a>
+                </li>
+            <?php endif; ?>
+            <li class="breadcrumb-item active" aria-current="page">Artikel</li>
+        </ol>
+    </nav>
+
     <h1 class="mt-2"><?= e($post['title']) ?></h1>
     <p class="text-muted">
-        <?= tanggalIndo($post['created_at']) ?> &middot; <?= (int) $post['views'] + 1 ?> pembaca
+        <?= tanggalIndo($post['created_at']) ?>
+        &middot; <?= waktuBaca($post['content']) ?> menit baca
+        &middot; <?= (int) $post['views'] + 1 ?> pembaca
     </p>
     <hr>
     <div class="article-content">

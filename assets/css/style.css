@@ -352,3 +352,18 @@ footer {
     text-align: center;
     color: rgba(255, 255, 255, 0.55);
 }
+
+/* ===== Breadcrumb ===== */
+.breadcrumb-situs .breadcrumb {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.breadcrumb-situs .breadcrumb-item a {
+    color: var(--warna-utama);
+    text-decoration: none;
+}
+
+.breadcrumb-situs .breadcrumb-item a:hover {
+    text-decoration: underline;
+}

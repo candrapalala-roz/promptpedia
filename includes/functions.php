@@ -112,3 +112,14 @@ function kirimNotifikasiKontak(string $nama, string $email, string $subjek, stri
 
     return $terkirim;
 }
+
+
+/**
+ * Perkiraan waktu baca dalam menit (minimal 1), dari isi HTML artikel.
+ */
+function waktuBaca(string $html): int
+{
+    $teks  = strip_tags($html);
+    $kata  = preg_split('/\s+/u', trim($teks), -1, PREG_SPLIT_NO_EMPTY);
+    return max(1, (int) ceil(count($kata) / 200));
+}
