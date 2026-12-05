@@ -298,3 +298,57 @@ footer {
     backdrop-filter: blur(10px);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
 }
+
+/* ===== Footer lengkap ===== */
+.footer-situs {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.footer-judul {
+    font-size: 1.4rem;
+    color: #fff;
+    margin-bottom: 0.75rem;
+}
+
+.footer-subjudul {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 1rem;
+}
+
+.footer-teks {
+    max-width: 420px;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+.footer-daftar {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-daftar li {
+    margin-bottom: 0.6rem;
+}
+
+.footer-daftar a {
+    color: rgba(255, 255, 255, 0.75);
+    text-decoration: none;
+    transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.footer-daftar a:hover {
+    color: #67e8f9;
+    padding-left: 4px;
+}
+
+.footer-bawah {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 1.25rem 0;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.55);
+}
