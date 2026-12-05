@@ -22,3 +22,33 @@ document.addEventListener('DOMContentLoaded', function () {
         pengamat.observe(el);
     });
 });
+
+// ===== Ganti tema terang/gelap =====
+document.addEventListener('DOMContentLoaded', function () {
+    var tombol = document.getElementById('tombol-tema');
+    if (!tombol) return;
+
+    tombol.addEventListener('click', function () {
+        var html = document.documentElement;
+        var baru = html.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-bs-theme', baru);
+        try { localStorage.setItem('tema', baru); } catch (e) {}
+    });
+});
+
+// ===== Sinkronkan tema saat tombol Back / antar-tab =====
+function terapkanTemaTersimpan() {
+    var tema = 'light';
+    try { tema = localStorage.getItem('tema') || 'light'; } catch (e) {}
+    document.documentElement.setAttribute('data-bs-theme', tema);
+}
+
+// Halaman dipulihkan dari memori lewat tombol Back/Forward
+window.addEventListener('pageshow', function (e) {
+    if (e.persisted) terapkanTemaTersimpan();
+});
+
+// Tema diganti di tab lain: tab ini ikut berubah
+window.addEventListener('storage', function (e) {
+    if (e.key === 'tema') terapkanTemaTersimpan();
+});

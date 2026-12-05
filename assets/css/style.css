@@ -6,6 +6,7 @@
     --teks: #0f172a;
     --teks-redup: #64748b;
     --radius: 1rem;
+    --permukaan: #ffffff;
 }
 
 /* ===== Dasar ===== */
@@ -13,6 +14,8 @@ body {
     font-family: 'Inter', sans-serif;
     background: var(--latar);
     color: var(--teks);
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
 }
 
 h1, h2, h3, h4, h5, h6, .navbar-brand {
@@ -29,7 +32,7 @@ h1, h2, h3, h4, h5, h6, .navbar-brand {
 .card {
     border: 0;
     border-radius: var(--radius);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.3s ease;
 }
 
 .card:hover {
@@ -207,4 +210,91 @@ footer {
         transform: none;
         transition: none;
     }
+}
+
+/* ===== Tema gelap ===== */
+[data-bs-theme="dark"] {
+    --latar: #0b1120;
+    --teks: #e2e8f0;
+    --teks-redup: #94a3b8;
+    --permukaan: #131c31;
+}
+
+[data-bs-theme="dark"] .card {
+    background: var(--permukaan);
+}
+
+[data-bs-theme="dark"] .card-footer.bg-white {
+    background: transparent !important;
+}
+
+[data-bs-theme="dark"] .card a.text-dark {
+    color: var(--teks) !important;
+}
+
+/* ===== Tombol ganti tema ===== */
+.tombol-tema {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    margin-left: auto;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    font-size: 1.15rem;
+    transition: background 0.2s ease, transform 0.3s ease;
+}
+
+.tombol-tema:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: rotate(20deg);
+}
+
+/* Tema terang: tampilkan bulan. Tema gelap: tampilkan matahari. */
+.tombol-tema .ikon-matahari { display: none; }
+[data-bs-theme="dark"] .tombol-tema .ikon-bulan { display: none; }
+[data-bs-theme="dark"] .tombol-tema .ikon-matahari { display: inline; }
+
+/* ===== Menu navbar: garis bawah animasi ===== */
+.navbar .nav-link {
+    position: relative;
+    padding: 0.6rem 0.9rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.75);
+    transition: color 0.2s ease;
+}
+
+.navbar .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0.9rem;
+    right: 0.9rem;
+    bottom: 2px;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #67e8f9, #a5b4fc);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.25s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color: #fff;
+}
+
+.navbar .nav-link:hover::after,
+.navbar .nav-link.active::after {
+    transform: scaleX(1);
+}
+
+/* ===== Navbar efek kaca saat menempel ===== */
+.navbar.sticky-top {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(49, 46, 129, 0.92)) !important;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
 }
