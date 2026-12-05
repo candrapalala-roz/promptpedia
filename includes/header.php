@@ -80,8 +80,8 @@ $kategoriBerjajar = count($menuKategori) <= 4;
                        href="<?= BASE_URL ?>/halaman.php?slug=tentang-kami">Tentang</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link <?= ($fileSekarang === 'halaman.php' && $slugSekarang === 'kontak') ? 'active' : '' ?>"
-                       href="<?= BASE_URL ?>/halaman.php?slug=kontak">Kontak</a>
+                    <a class="nav-link <?= $fileSekarang === 'kontak.php' ? 'active' : '' ?>"
+                       href="<?= BASE_URL ?>/kontak.php">Kontak</a>
                 </li>
             </ul>
 
