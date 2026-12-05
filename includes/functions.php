@@ -63,3 +63,52 @@ function csrfValid(?string $token): bool
         && !empty($_SESSION['csrf'])
         && hash_equals($_SESSION['csrf'], $token);
 }
+
+
+// ===== Pengiriman email notifikasi =====
+
+/**
+ * Mengirim notifikasi pesan kontak ke admin.
+ * Mengembalikan true jika email diterima server surat, false jika gagal.
+ */
+function kirimNotifikasiKontak(string $nama, string $email, string $subjek, string $pesan): bool
+{
+    // Pertahanan ganda: buang baris baru dari nilai yang masuk ke header
+    $bersih = static fn (string $s): string => trim(preg_replace('/[\r\n]+/', ' ', $s));
+    $nama   = $bersih($nama);
+    $email  = $bersih($email);
+    $subjek = $bersih($subjek);
+
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        return false;
+    }
+
+    $judul = '[PromptPedia] ' . $subjek;
+    $isi   = "Pesan baru dari formulir kontak PromptPedia\n"
+           . "------------------------------------------\n"
+           . "Nama   : {$nama}\n"
+           . "Email  : {$email}\n"
+           . "Subjek : {$subjek}\n\n"
+           . "Pesan:\n{$pesan}\n";
+
+    $header = [
+        'From'         => 'PromptPedia <' . MAIL_FROM . '>',
+        'Reply-To'     => $nama . ' <' . $email . '>',
+        'MIME-Version' => '1.0',
+        'Content-Type' => 'text/plain; charset=UTF-8',
+        'X-Mailer'     => 'PromptPedia',
+    ];
+
+    $terkirim = @mail(
+        ADMIN_EMAIL,
+        mb_encode_mimeheader($judul, 'UTF-8', 'B', "\r\n"),
+        $isi,
+        $header
+    );
+
+    if (!$terkirim) {
+        error_log('Gagal mengirim email notifikasi kontak.');
+    }
+
+    return $terkirim;
+}

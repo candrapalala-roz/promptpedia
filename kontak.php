@@ -75,6 +75,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ':ip'      => $_SERVER['REMOTE_ADDR'] ?? null,
             ]);
 
+            // Notifikasi email: kegagalan tidak mengganggu pengunjung (pesan sudah tersimpan)
+            kirimNotifikasiKontak($nilai['name'], $nilai['email'], $nilai['subject'], $nilai['message']);
+
             $_SESSION['kontak_terkirim'] = true;
             header('Location: ' . BASE_URL . '/kontak.php');
             exit;
