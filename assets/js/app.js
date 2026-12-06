@@ -142,3 +142,54 @@ document.addEventListener('DOMContentLoaded', function () {
     window.addEventListener('resize', perbarui);
     perbarui();
 });
+
+
+// ===== Salin Link dan Bagikan artikel =====
+document.addEventListener('DOMContentLoaded', function () {
+    var tombolSalin = document.getElementById('tombol-salin-link');
+    var tombolBagikan = document.getElementById('tombol-bagikan');
+    if (!tombolSalin) return;
+
+    var alamat = window.location.href;
+    var judul = document.title;
+    var timer = null;
+
+    function kabari(teks) {
+        tombolSalin.textContent = teks;
+        clearTimeout(timer);
+        timer = setTimeout(function () { tombolSalin.textContent = 'Salin Link'; }, 2000);
+    }
+
+    function salinCadangan(teks) {
+        var area = document.createElement('textarea');
+        area.value = teks;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(area);
+        return ok;
+    }
+
+    tombolSalin.addEventListener('click', function () {
+        if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(alamat).then(
+                function () { kabari('Link tersalin!'); },
+                function () { kabari(salinCadangan(alamat) ? 'Link tersalin!' : 'Gagal menyalin'); }
+            );
+        } else {
+            kabari(salinCadangan(alamat) ? 'Link tersalin!' : 'Gagal menyalin');
+        }
+    });
+
+    // Menu bagikan bawaan perangkat (umumnya HP)
+    if (tombolBagikan && navigator.share) {
+        tombolBagikan.classList.remove('d-none');
+        tombolBagikan.addEventListener('click', function () {
+            navigator.share({ title: judul, url: alamat }).catch(function () {});
+        });
+    }
+});

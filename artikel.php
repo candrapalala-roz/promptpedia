@@ -65,6 +65,8 @@ require __DIR__ . '/includes/header.php';
            href="<?= BASE_URL ?>/<?= !empty($post['kategori_slug']) ? 'kategori.php?slug=' . urlencode($post['kategori_slug']) : '' ?>">
             &larr; Kembali ke <?= e($post['kategori'] ?? 'Beranda') ?>
         </a>
+        <button type="button" class="btn btn-outline-secondary" id="tombol-salin-link">Salin Link</button>
+        <button type="button" class="btn btn-outline-secondary d-none" id="tombol-bagikan">Bagikan</button>
     </div>
 </article>
 
