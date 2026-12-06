@@ -432,3 +432,23 @@ pre.prompt-block::before {
     background: #dc2626;
     border-color: #dc2626;
 }
+
+/* ===== Progress bar baca ===== */
+#progres-baca {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 4px;
+    z-index: 2000;
+    background: linear-gradient(90deg, #67e8f9, #a5b4fc);
+    box-shadow: 0 0 10px rgba(103, 232, 249, 0.6);
+    transition: width 0.1s linear;
+}
+
+/* ===== Aksi di bawah artikel ===== */
+.aksi-artikel {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(100, 116, 139, 0.25);
+}

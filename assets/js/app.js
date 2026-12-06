@@ -113,3 +113,32 @@ document.addEventListener('DOMContentLoaded', function () {
         blok.appendChild(tombol);
     });
 });
+
+
+// ===== Progress bar baca artikel =====
+document.addEventListener('DOMContentLoaded', function () {
+    var bar = document.getElementById('progres-baca');
+    var artikel = document.querySelector('article');
+    if (!bar || !artikel) return;
+
+    var menunggu = false;
+
+    function perbarui() {
+        var kotak = artikel.getBoundingClientRect();
+        var tinggi = artikel.offsetHeight - window.innerHeight;
+        var sudah = Math.min(Math.max(-kotak.top, 0), Math.max(tinggi, 1));
+        var persen = tinggi > 0 ? (sudah / tinggi) * 100 : 100;
+        bar.style.width = persen + '%';
+        menunggu = false;
+    }
+
+    window.addEventListener('scroll', function () {
+        if (!menunggu) {
+            menunggu = true;
+            window.requestAnimationFrame(perbarui);
+        }
+    }, { passive: true });
+
+    window.addEventListener('resize', perbarui);
+    perbarui();
+});

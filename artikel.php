@@ -32,6 +32,8 @@ $deskripsiHalaman = $post['excerpt'] ?? '';
 require __DIR__ . '/includes/header.php';
 ?>
 
+<div id="progres-baca" aria-hidden="true"></div>
+
 <article class="mx-auto" style="max-width: 800px;">
     <nav aria-label="breadcrumb" class="breadcrumb-situs">
         <ol class="breadcrumb">
@@ -56,6 +58,13 @@ require __DIR__ . '/includes/header.php';
     <hr>
     <div class="article-content">
         <?= $post['content'] ?>
+    </div>
+
+    <div class="aksi-artikel">
+        <a class="btn btn-outline-primary"
+           href="<?= BASE_URL ?>/<?= !empty($post['kategori_slug']) ? 'kategori.php?slug=' . urlencode($post['kategori_slug']) : '' ?>">
+            &larr; Kembali ke <?= e($post['kategori'] ?? 'Beranda') ?>
+        </a>
     </div>
 </article>
 
